@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "caste": { "type": "string" },
+        "age": { "type": "number" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "gmail": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "referenceNumber": { "type": "string" }
+      },
+      "required": ["id", "name", "fatherName"]
+    },
+    "AttendanceRecord": {
+      "title": "Attendance",
+      "description": "Record of student attendance and lessons",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "sabaqi": { "type": "string" },
+        "sabqi": { "type": "string" },
+        "manzil": { "type": "string" },
+        "duas": { "type": "string" },
+        "namaz": { "type": "boolean" }
+      },
+      "required": ["studentId", "date"]
+    },
+    "Finance": {
+      "title": "Finance",
+      "description": "Income and expense records",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string" },
+        "donorName": { "type": "string" }
+      },
+      "required": ["type", "amount", "date"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Student profiles"
+    },
+    "/attendance/{recordId}": {
+      "schema": "AttendanceRecord",
+      "description": "Attendance and lesson records"
+    },
+    "/finance/{recordId}": {
+      "schema": "Finance",
+      "description": "Financial transactions"
+    }
+  }
+}
